@@ -1,0 +1,15 @@
+{
+  "name": "نظام الرافدين برو لكاشير",
+  "short_name": "الرافدين برو",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#4361ee",
+  "theme_color": "#4361ee",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3029/3029337.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

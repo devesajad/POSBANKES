@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="manifest" href="./manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الرافدين برو v4.0</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <nav class="top-nav">
+            <button onclick="showTab('pos-tab')" id="btn-pos" class="nav-btn active">🛒 نقطة البيع</button>
+            <button onclick="showTab('reports-tab')" id="btn-reports" class="nav-btn">📊 التقارير والأرباح</button>
+            <button onclick="toggleDarkMode()" class="nav-btn theme-btn">🌓</button>
+        </nav>
+
+        <div id="pos-tab" class="tab-content active">
+            <div class="grid-layout">
+                <aside class="panel admin-panel card">
+                    <h3>➕ إضافة مادة</h3>
+                    <div class="input-group">
+                        <input type="text" id="pName" placeholder="اسم المنتج">
+                        <input type="number" id="pPrice" placeholder="السعر (د.ع)">
+                        <input type="number" id="pStock" placeholder="الكمية">
+                        <button class="action-btn add-btn" onclick="addProduct()">إضافة للمخزن</button>
+                    </div>
+                </aside>
+
+                <main class="panel products-panel">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="ابحث عن مادة..." onkeyup="renderProducts()">
+                    </div>
+                    <div id="productsDisplay" class="modern-grid"></div>
+                </main>
+
+                <section class="panel cart-panel card">
+                    <h3>🧾 الفاتورة الحالية</h3>
+                    <div id="cartBody" class="modern-cart-list"></div>
+                    <div class="cart-summary">
+                        <div class="total-line">
+                            <span>المجموع:</span>
+                            <span id="totalPrice" class="price-text">0</span>
+                        </div>
+                        <button class="checkout-btn" onclick="confirmAndPrint()">تأكيد وطباعة الوصل (F8)</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="reports-tab" class="tab-content">
+            <div class="reports-container card">
+                <h2>📈 أداء المبيعات</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <p>إجمالي الواردات</p>
+                        <h1 id="statRev">0 د.ع</h1>
+                    </div>
+                    <div class="stat-item">
+                        <p>عدد المبيعات</p>
+                        <h1 id="statCount">0</h1>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="printArea" class="print-only"></div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
